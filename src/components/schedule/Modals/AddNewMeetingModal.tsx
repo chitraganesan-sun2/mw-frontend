@@ -110,6 +110,8 @@ export default function AddNewMeetingModal({ isOpen, onClose, initialDate }: Add
     // One category, then exactly one skill from the volunteer's own subjects / skills.
     const [category, setCategory] = useState<SessionCategory | "">("");
     const [skillErrors, setSkillErrors] = useState<{ category?: string; skill?: string }>({});
+    // True while the picked volunteer's profile (which decides the Category / Skill options) loads.
+    const [profileLoading, setProfileLoading] = useState(false);
     // The picked volunteer (id + display name) for the searchable picker.
     const [volunteerOption, setVolunteerOption] = useState<CounterpartOption | null>(null);
     const queryClient = useQueryClient();
@@ -371,9 +373,11 @@ export default function AddNewMeetingModal({ isOpen, onClose, initialDate }: Add
         if (formData.select_volunteer) {
             // The skills they've declared they can teach populate the Category / Skill pickers.
             let cancelled = false;
+            setProfileLoading(true);
             fetchVolunteerProfile(formData.select_volunteer)
                 .then((data: any) => {
                     if (cancelled) return;
+                    setProfileLoading(false);
                     const { academic, nonAcademic } = skillOptionsByCategory(data);
                     setVolunteerAcademicOptions(academic.map((name) => ({ label: name, value: name })));
                     setVolunteerNonAcademicOptions(nonAcademic.map((name) => ({ label: name, value: name })));
@@ -384,6 +388,7 @@ export default function AddNewMeetingModal({ isOpen, onClose, initialDate }: Add
                 })
                 .catch((error) => {
                     if (cancelled) return;
+                    setProfileLoading(false);
                     console.error("Error fetching volunteer details:", error);
                     setVolunteerAcademicOptions([]);
                     setVolunteerNonAcademicOptions([]);
@@ -392,6 +397,7 @@ export default function AddNewMeetingModal({ isOpen, onClose, initialDate }: Add
                 cancelled = true;
             };
         }
+        setProfileLoading(false);
         setVolunteerAcademicOptions([]);
         setVolunteerNonAcademicOptions([]);
         // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the selected volunteer changes; depending on anything else would reset the form on every render
@@ -400,10 +406,17 @@ export default function AddNewMeetingModal({ isOpen, onClose, initialDate }: Add
     const isMobileScreen = InnerWidth() < 768;
 
     const COUNTERPART_FIELD = "select_volunteer";
-    const skillFields = selectedVolunteerId !== "" && hasSkillOptions && !rescheduleId && (
+    // Category + Skill are always on the form (greyed out until they can be used) - they used to appear only
+    // after a volunteer was picked, and the title / details fields below jumped down mid-click. Category is
+    // enabled once the volunteer's profile has loaded; Skill once a category is picked. A volunteer with no
+    // skills on their profile gets no block, as before.
+    const skillsReady = selectedVolunteerId !== "" && !profileLoading && hasSkillOptions;
+    const showSkillBlock = !rescheduleId && (selectedVolunteerId === "" || profileLoading || hasSkillOptions);
+    const skillFields = showSkillBlock && (
         <div className="flex flex-col gap-4 mb-4">
             <CategoryField
                 value={category}
+                disabled={!skillsReady}
                 error={skillErrors.category}
                 available={[
                     ...(volunteerAcademicOptions.length > 0 ? (["academic"] as const) : []),
@@ -417,6 +430,7 @@ export default function AddNewMeetingModal({ isOpen, onClose, initialDate }: Add
             />
             <SkillField
                 category={category}
+                disabled={!skillsReady || !category}
                 options={(category === "academic" ? volunteerAcademicOptions : volunteerNonAcademicOptions).map((o) => o.value)}
                 value={pickedSkillName ? ({ skill_id: pickedSkillName, skill_name: pickedSkillName } as PickedSkill) : null}
                 error={skillErrors.skill}

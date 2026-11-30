@@ -12,25 +12,16 @@ const JoinUsPage = () => {
     return (
         <div className="w-full bg-background-input min-h-screen">
             <div className="max-w-[1200px] mx-auto px-6 md:px-8 lg:px-12 py-5 md:py-16 lg:py-20">
-                {/* Main Heading - Outside white background on mobile, inside on desktop */}
-                <div className="mb-5 md:hidden">
-                    <h1 className="text-[24px] md:text-[32px] text-gray-900 font-medium">
+                {/* One <h1>, not two (a copy hidden by CSS per breakpoint is still a second heading in the
+                    markup). Below md the heading sits on the page background above a white card; from md up
+                    the outer wrapper is the white card and the heading is inside it. The inner block is the
+                    white card on mobile only, so both layouts look exactly as before. */}
+                <div className="md:bg-white md:rounded-[24px] md:py-6 lg:py-10">
+                    <h1 className="mb-5 md:mb-8 md:px-10 text-[24px] md:text-[32px] font-medium text-gray-900">
                         Careers at MelodyWings
                     </h1>
-                </div>
 
-                {/* White Background Container */}
-                <div
-                    className="bg-white rounded-[24px] lg:py-10 py-6"
-                    style={{ borderRadius: "24px" }}
-                >
-                    {/* Main Heading - Inside white background on desktop only */}
-                    <div className="hidden md:block mb-8 px-10">
-                        <h1 className="text-[24px] md:text-[32px] font-medium text-gray-900">
-                            Careers at MelodyWings
-                        </h1>
-                    </div>
-
+                    <div className="bg-white rounded-[24px] py-6 md:bg-transparent md:rounded-none md:py-0">
                     {/* Image Section */}
                     <div className="w-full mb-5 md:mb-10 lg:mb-12 overflow-hidden px-4 md:px-10">
                         <div
@@ -96,6 +87,7 @@ const JoinUsPage = () => {
                                 }}
                             />
                         </div>
+                    </div>
                     </div>
                 </div>
             </div>
