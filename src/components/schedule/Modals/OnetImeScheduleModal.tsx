@@ -145,7 +145,16 @@ const TimePickerComponent: React.FC<TimePickerComponentProps> = ({
                         },
                     } as any,
                     textField: {
+                        // Fill the (shrinkable) wrapper instead of MUI's ~222px default, which pushed the end
+                        // time out of the dialog on a phone - the same pattern as the weekly editor.
+                        fullWidth: true,
                         sx: {
+                            "& .MuiPickersOutlinedInput-root": {
+                                paddingLeft: "10px",
+                                paddingRight: "4px",
+                                "& .MuiIconButton-root": { padding: "2px", marginRight: 0 },
+                            },
+                            "& .MuiPickersInputBase-sectionsContainer": { fontSize: "14px" },
                             ...(error
                                 ? { border: "2px solid #ef4444", borderRadius: "12px" }
                                 : {}),
@@ -516,31 +525,37 @@ const OnetImeScheduleModal = ({
                         <p className="font-medium mt-4">Create New Slots</p>
                         {slots.map((slot, idx) => (
                             <React.Fragment key={idx}>
-                            <div className="flex items-center gap-2 mt-2">
-                                <TimePickerComponent
-                                    value={slot.start_time}
-                                    onChange={(val) => handleTimeChange(idx, "start_time", val)}
-                                    error={invalidSlots.includes(idx)}
-                                    disabledTimes={disabledTimes}
-                                    volunteerTimezone={volunteerTimezone}
-                                    currentDate={currentDate}
-                                    existingSlots={existingSlots}
-                                />
+                            <div className="flex items-center gap-2 mt-2 w-full min-w-0">
+                                {/* Each MUI field is ~222px on its own, so unconstrained the pair (plus the add /
+                                    remove buttons) was wider than a phone screen and the dialog scrolled sideways. */}
+                                <div className="flex-1 min-w-0">
+                                    <TimePickerComponent
+                                        value={slot.start_time}
+                                        onChange={(val) => handleTimeChange(idx, "start_time", val)}
+                                        error={invalidSlots.includes(idx)}
+                                        disabledTimes={disabledTimes}
+                                        volunteerTimezone={volunteerTimezone}
+                                        currentDate={currentDate}
+                                        existingSlots={existingSlots}
+                                    />
+                                </div>
                                 <span>to</span>
-                                <TimePickerComponent
-                                    value={slot.end_time}
-                                    onChange={(val) => handleTimeChange(idx, "end_time", val)}
-                                    error={invalidSlots.includes(idx)}
-                                    disabledTimes={disabledTimes}
-                                    volunteerTimezone={volunteerTimezone}
-                                    currentDate={currentDate}
-                                    existingSlots={existingSlots}
-                                    isEndPicker
-                                />
+                                <div className="flex-1 min-w-0">
+                                    <TimePickerComponent
+                                        value={slot.end_time}
+                                        onChange={(val) => handleTimeChange(idx, "end_time", val)}
+                                        error={invalidSlots.includes(idx)}
+                                        disabledTimes={disabledTimes}
+                                        volunteerTimezone={volunteerTimezone}
+                                        currentDate={currentDate}
+                                        existingSlots={existingSlots}
+                                        isEndPicker
+                                    />
+                                </div>
                                 <button
                                     type="button"
                                     onClick={addSlot}
-                                    className="mt- text-primary flex items-center"
+                                    className="mt- text-primary flex items-center shrink-0"
                                 >
                                     {idx === slots.length - 1 && <AddSlotIcon />}
                                 </button>
@@ -549,7 +564,7 @@ const OnetImeScheduleModal = ({
                                         type="button"
                                         aria-label="Remove slot"
                                         onClick={() => removeSlot(idx)}
-                                        className="cursor-pointer text-red-500 appearance-none border-0 bg-transparent p-0 leading-none"
+                                        className="cursor-pointer text-red-500 appearance-none border-0 bg-transparent p-0 leading-none shrink-0"
                                     >
                                         <TrashIcon />
                                     </button>
