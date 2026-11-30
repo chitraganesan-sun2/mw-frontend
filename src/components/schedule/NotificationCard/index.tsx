@@ -70,6 +70,9 @@ const NotificationCard: React.FC<NotificationCardProps> = ({ data, viewerRole = 
     const otherPartyPicture = isLearnerViewer
         ? data?.volunteer_picture?.image_url
         : data?.learner_picture?.image_url;
+    // A stored picture URL that no longer loads (deleted file, expired link) showed a broken-image
+    // icon and its alt text; fall back to the default avatar instead.
+    const [pictureFailed, setPictureFailed] = useState(false);
     const displayDate = isLearnerViewer ? data?.learner_start_date : data?.volunteer_start_date;
     const displayStartTime = isLearnerViewer ? data?.learner_start_time : data?.volunteer_start_time;
     const displayEndTime = isLearnerViewer ? data?.learner_end_time : data?.volunteer_end_time;
@@ -135,7 +138,15 @@ const NotificationCard: React.FC<NotificationCardProps> = ({ data, viewerRole = 
         <div className="flex flex-col gap-4 border rounded-xl p-4 border-[#E0E0E0] h-fit min-w-[250px] md:w-[360px]">
             <div className="flex items-center gap-2">
                 <div>
-                    <Image src={otherPartyPicture || DummyProfileImg} alt="notification" width={40} height={40} className="h-[40px] w-[40px] object-cover rounded-full" />
+                    {/* Decorative: the person's name sits right next to it. */}
+                    <Image
+                        src={!pictureFailed && otherPartyPicture ? otherPartyPicture : DummyProfileImg}
+                        alt=""
+                        width={40}
+                        height={40}
+                        onError={() => setPictureFailed(true)}
+                        className="h-[40px] w-[40px] object-cover rounded-full"
+                    />
                 </div>
                 <p className="font-normal">
                     <span className="font-semibold">{otherPartyName}</span>{" "}

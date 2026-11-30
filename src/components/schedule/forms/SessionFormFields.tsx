@@ -139,15 +139,19 @@ export function CategoryField({
     onChange,
     available,
     error,
+    disabled = false,
 }: {
     value: SessionCategory | "";
     onChange: (value: SessionCategory) => void;
     /** Limit to categories that have skills to pick (e.g. a volunteer's profile). */
     available?: SessionCategory[];
     error?: string | null;
+    /** Nothing can be picked yet (e.g. no volunteer chosen). The field still takes its place, so the form
+     *  doesn't jump when it becomes available. */
+    disabled?: boolean;
 }) {
     // A greyed-out pill with no reason looks broken; say why it can't be picked.
-    const unavailable = available ? CATEGORY_OPTIONS.filter((o) => !available.includes(o.value)) : [];
+    const unavailable = !disabled && available ? CATEGORY_OPTIONS.filter((o) => !available.includes(o.value)) : [];
     return (
         <div className="flex flex-col gap-2">
             <PillGroup
@@ -157,7 +161,10 @@ export function CategoryField({
                 value={value || null}
                 onChange={onChange}
                 error={error}
-                options={CATEGORY_OPTIONS.map((o) => ({ ...o, disabled: available ? !available.includes(o.value) : false }))}
+                options={CATEGORY_OPTIONS.map((o) => ({
+                    ...o,
+                    disabled: disabled || (available ? !available.includes(o.value) : false),
+                }))}
             />
             {unavailable.length > 0 && (
                 <p className="text-xs text-gray-500">
@@ -179,12 +186,16 @@ export function SkillField({
     onChange,
     options,
     error,
+    disabled = false,
 }: {
     category: SessionCategory | "";
     value: PickedSkill | null;
     onChange: (value: PickedSkill | null) => void;
     options?: string[];
     error?: string | null;
+    /** Options mode only: show the field greyed out and empty, in place, until it can be used (e.g. no
+     *  volunteer chosen yet), so the form doesn't jump when it becomes available. */
+    disabled?: boolean;
 }) {
     const queryClient = useQueryClient();
     const [isCreating, setIsCreating] = useState(false);
@@ -201,7 +212,7 @@ export function SkillField({
         enabled: catalogMode && Boolean(category),
     });
 
-    if (!category) return null;
+    if (!category && !(disabled && options)) return null;
 
     const createSkill = async (name: string) => {
         const skillName = name?.trim();
@@ -254,6 +265,7 @@ export function SkillField({
                     required
                     inputType="select"
                     placeholder="Select a skill"
+                    disabled={disabled}
                     value={value?.skill_name ?? ""}
                     onChange={(name: string | number) =>
                         onChange(name ? { skill_id: String(name), skill_name: String(name) } : null)
