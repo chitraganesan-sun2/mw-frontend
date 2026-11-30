@@ -51,9 +51,17 @@ const TimePickerComponent = ({ name, time, type, onTimeChange, }: TimePickerComp
         textField: {
           id: `${name}-${type}`,
           "aria-label": type === "from" ? "Start Time" : "End Time",
+          // Fill the shrinkable wrapper instead of MUI's ~222px default (two of them were wider than a phone).
+          fullWidth: true,
         },
       }}
       sx={{
+        "& .MuiPickersOutlinedInput-root": {
+          paddingLeft: "10px",
+          paddingRight: "4px",
+          "& .MuiIconButton-root": { padding: "2px", marginRight: 0 },
+        },
+        "& .MuiPickersInputBase-sectionsContainer": { fontSize: "14px" },
         "& .MuiOutlinedInput-root": {
           "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
             border: "2px solid var(--background-secondary-color) !important",
@@ -81,22 +89,26 @@ const TimeRangePicker: React.FC<TimeRangePickerProps> = ({ value, onChange, clea
 
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
-      <div className="flex items-center gap-2">
-        <TimePickerComponent
-          name={name}
-          time={value?.from}
-          type="from"
-          onTimeChange={handleTimeChange}
-        />
+      <div className="flex items-center gap-2 w-full min-w-0">
+        <div className="flex-1 min-w-0">
+          <TimePickerComponent
+            name={name}
+            time={value?.from}
+            type="from"
+            onTimeChange={handleTimeChange}
+          />
+        </div>
         <span className="text-gray-500">to</span>
-        <TimePickerComponent
-          name={name}
-          time={value?.to}
-          type="to"
-          onTimeChange={handleTimeChange}
-        />
+        <div className="flex-1 min-w-0">
+          <TimePickerComponent
+            name={name}
+            time={value?.to}
+            type="to"
+            onTimeChange={handleTimeChange}
+          />
+        </div>
         {clearable && (
-          <IconButton onClick={() => onChange({ from: null, to: null })} aria-label="Clear time range">
+          <IconButton onClick={() => onChange({ from: null, to: null })} aria-label="Clear time range" className="shrink-0">
             <ClearIcon className="text-red-500" />
           </IconButton>
         )}
