@@ -1,3 +1,31 @@
+# Release notes — v1.9.1 (versionCode 26)
+
+## "What's new" text  *(Play limit: 500 chars per language)*
+
+```
+What's new in 1.9.1
+
+• Book for Later no longer jumps while you fill it in
+• Time and filter pickers now fit small phone screens
+• Profile pictures in session requests fall back cleanly
+• Small layout fixes
+```
+
+---
+
+## Internal changelog — v1.9.1 (versionCode 26)
+
+Built from production `main` at 16ed53d3, on top of the released 1.9.0 (versionCode 25). Web changes since 1.9.0, all
+already live on the web (2026-11-30 live end-to-end pass): Category/Skill always shown (disabled until usable) on the
+Book for Later form so it no longer jumps; default-avatar fallback in the Session Requests drawer; one `<h1>` on
+/join-us; the "date-specific slot" dialog and the Volunteer Filters "Available Time" row now fit a 375 px phone (the two
+time pickers were ~222 px each, so the row was 508-524 px wide). Backend changes (Send/Accept database-call reduction,
+booking skill check) are live and reach every installed version.
+
+No native or permission changes.
+
+---
+
 # Release notes — v1.8.7 (versionCode 24)
 
 ## "What's new" text  *(Play limit: 500 chars per language)*
