@@ -210,6 +210,12 @@ export type EndpointProps = {
         registerDevice: string;
         unregisterDevice: string;
     };
+    sms: {
+        status: string;
+        sendCode: string;
+        verify: string;
+        disable: string;
+    };
 };
 
 // (string & {}) keeps literal autocomplete for known paths while still accepting any

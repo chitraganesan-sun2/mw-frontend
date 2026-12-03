@@ -256,4 +256,10 @@ export const endpoints: EndpointProps = {
         registerDevice: "notifications/register-device",
         unregisterDevice: "notifications/unregister-device",
     },
+    sms: {
+        status: "sms/status",
+        sendCode: "sms/send-code",
+        verify: "sms/verify",
+        disable: "sms/disable",
+    },
 };
