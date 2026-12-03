@@ -13,6 +13,7 @@ import ExportDataSection from "@/components/common/ExportDataSection";
 import DonationHistorySection from "@/components/common/DonationHistorySection";
 import BlockedMembersSection from "@/components/common/BlockedMembersSection";
 import RecordingConsentSection from "@/components/common/RecordingConsentSection";
+import SmsNotificationsSection from "@/components/common/SmsNotificationsSection";
 import VolunteerCertificateSection from "@/components/common/VolunteerCertificateSection";
 import RequestPreferencesSection from "@/components/volunteers/RequestPreferencesSection";
 import { getApiErrorMessage } from "@/utils/apiError";
@@ -224,6 +225,8 @@ const Settings = () => {
                         className="w-fit [&.ant-switch-checked]:bg-action"
                     />
                 </div>
+
+                <SmsNotificationsSection />
 
                 <div className="flex flex-col md:flex-row bg-white p-3 md:p-0 rounded-[12px] md:bg-transparent justify-between gap-2 items-center w-full md:border-t md:border-gray-100 md:pt-5">
                     <div className="flex flex-col gap-2">
