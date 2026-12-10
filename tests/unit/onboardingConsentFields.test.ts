@@ -18,8 +18,8 @@ const block = (startMarker: string, endMarker: string) => {
     return config.slice(start, end);
 };
 
-const learnerSchema = block("export const learnerFormSchema", "export type LearnerFormData");
-const volunteerSchema = block("export const volunteerFormSchema", "export type VolunteerFormData");
+const learnerSchema = block("const learnerBaseObject", "export type LearnerFormData");
+const volunteerSchema = block("const volunteerBaseObject", "export type VolunteerFormData");
 
 test("the learner schema declares recording_consent_accepted, so the final submit keeps it", () => {
     assert.match(learnerSchema, /recording_consent_accepted:\s*z\.boolean\(\)\.optional\(\)/);

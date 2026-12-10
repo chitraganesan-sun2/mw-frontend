@@ -173,7 +173,7 @@ export default function AddNewMeetingModalVolunteer({
             fieldSchema.parse({ [name]: value });
         } catch (error) {
             if (error instanceof z.ZodError) {
-                const fieldError = error.errors[0];
+                const fieldError = error.issues[0];
                 setErrors((prev) => ({
                     ...prev,
                     [name]: fieldError.message,
@@ -220,7 +220,7 @@ export default function AddNewMeetingModalVolunteer({
         } catch (error) {
             if (error instanceof z.ZodError) {
                 const newErrors: Partial<Record<keyof FormData, string>> = {};
-                error.errors.forEach((err) => {
+                error.issues.forEach((err) => {
                     if (err.path[0]) {
                         newErrors[err.path[0] as keyof FormData] = err.message;
                     }
@@ -229,7 +229,7 @@ export default function AddNewMeetingModalVolunteer({
                 if (newErrors.select_date && !newErrors.selected_slot) newErrors.selected_slot = newErrors.select_date;
                 setErrors(newErrors);
                 // Submitting with no slot used to do nothing visible - say what's missing.
-                showToast({ message: error.errors[0]?.message || "Please complete the highlighted fields.", type: "error" });
+                showToast({ message: error.issues[0]?.message || "Please complete the highlighted fields.", type: "error" });
             }
             return false;
         }

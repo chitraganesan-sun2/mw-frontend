@@ -19,8 +19,8 @@ const meetingFormSchema = z.object({
     subjects: z.array(z.string()).optional(),
     skill_ids: z.array(z.string()).optional(),
     skill_category: z.string().nullable().optional(),
-    available_time: z.any(),
-    available_days: z.any(),
+    available_time: z.any().optional(),
+    available_days: z.any().optional(),
 });
 
 type FilterData = z.infer<typeof meetingFormSchema>;

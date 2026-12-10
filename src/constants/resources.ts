@@ -87,16 +87,16 @@ export const ResourceFormSchema = z.object({
             message: "Please upload a single cover image.",
         }),
     resource_title: z
-        .string({ required_error: "Resource Title is required" })
+        .string({ error: "Resource Title is required" })
         .min(3, "Resource Title is required")
         .max(100, "Title cannot exceed 100 characters"),
     created_by: z
-        .string({ required_error: "Description is required" })
+        .string({ error: "Description is required" })
         .min(3, "Created By is required")
         .max(50, "Name cannot exceed 50 characters"),
-    difficulty_level: z.string({ required_error: "Difficulty level selection is required" }),
+    difficulty_level: z.string({ error: "Difficulty level selection is required" }),
     resource_description: z
-        .string({ required_error: "Description is required" })
+        .string({ error: "Description is required" })
         .min(10, "Description must be at least 10 characters long.")
         .max(500, "Description cannot exceed 500 characters"),
     resource_skills: z
@@ -120,7 +120,7 @@ export const ResourceFormSchema = z.object({
             message: "Category selection is required",
         }),
     resource_notes: z
-        .string({ required_error: "Notes are required" })
+        .string({ error: "Notes are required" })
         .min(1, "Notes are required")
         .max(200, "Notes cannot exceed 200 characters"),
 
