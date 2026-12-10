@@ -11,15 +11,15 @@ try {
     apiOrigin = "";
 }
 
-// App-wide Content-Security-Policy. 'unsafe-inline'/'unsafe-eval' stay on
-// script-src because Next + MUI/emotion inject inline scripts/styles and this
-// app has no nonce pipeline; the value here is that connect-src / img-src /
+// App-wide Content-Security-Policy. 'unsafe-inline' stays on script-src because
+// Next + MUI/emotion inject inline scripts/styles and this app has no nonce
+// pipeline; 'unsafe-eval' is dev-only (React refresh needs it, production doesn't); the value here is that connect-src / img-src /
 // frame-src are pinned to known hosts (so an injected script can't exfiltrate
 // the JS-readable auth cookie to an attacker host) and the frame directives
 // stop clickjacking.
 const csp = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://apis.google.com https://accounts.google.com https://us.i.posthog.com https://us-assets.i.posthog.com",
+    "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "production" ? "" : " 'unsafe-eval'") + " https://www.googletagmanager.com https://apis.google.com https://accounts.google.com https://us.i.posthog.com https://us-assets.i.posthog.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "img-src 'self' data: blob: https://res.cloudinary.com https://www.googletagmanager.com https://*.google-analytics.com https://lh3.googleusercontent.com",
     "font-src 'self' data: https://fonts.gstatic.com",

@@ -1,4 +1,4 @@
-import { z, ZodError, ZodIssue } from "zod";
+import { z, ZodError, type ZodIssue } from "zod";
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import {
@@ -15,11 +15,11 @@ dayjs.extend(customParseFormat);
 const contactNumberValidation = z
     .object({
         number: z
-            .string({ required_error: "Phone number is required" })
+            .string({ error: "Phone number is required" })
             .refine((num) => num.length === 10, {
                 message: "Phone number must be exactly 10 digits",
             }),
-        country_code: z.string({ required_error: "Country code is required" }),
+        country_code: z.string({ error: "Country code is required" }),
     })
     .or(z.undefined())
     .refine((value) => value?.country_code, {
@@ -34,27 +34,27 @@ const contactNumberValidation = z
 
 // Volunteer Schema & Default Data
 
-export const volunteerFormSchema = z
+const volunteerBaseObject = z
     .object({
         volunteer_first_name: z
-            .string({ required_error: "First Name is required" })
+            .string({ error: "First Name is required" })
             .min(1, { message: "First Name is required" }),
         volunteer_last_name: z
-            .string({ required_error: "Last Name is required" })
+            .string({ error: "Last Name is required" })
             .min(1, { message: "Last Name is required" }),
-        volunteer_birth_date: z.string({ required_error: "Please select your date of birth" }),
+        volunteer_birth_date: z.string({ error: "Please select your date of birth" }),
         consented_from_parent: z.boolean().or(z.null()).optional(),
         volunteer_parent_name: z.string().or(z.null()).optional(),
         volunteer_parent_email: z.string().or(z.null()).optional(),
-        volunteer_gender: z.string({ required_error: "Please select your gender" }),
+        volunteer_gender: z.string({ error: "Please select your gender" }),
         volunteer_education: z
-            .string({ required_error: "Please provide your education details" })
+            .string({ error: "Please provide your education details" })
             .min(1, { message: "Education details are required" }),
         volunteer_higher_education: z.string({
-            required_error: "Higher education details are required",
+            error: "Higher education details are required",
         }),
         volunteer_languages: z
-            .array(z.any(), { required_error: "Please specify the languages you know" })
+            .array(z.any(), { error: "Please specify the languages you know" })
             .nonempty("Please add at least one language"),
         volunteer_experience: z.string().optional(),
         volunteer_work_experience: z.string().optional(),
@@ -63,16 +63,16 @@ export const volunteerFormSchema = z
         volunteer_skills: z
             .array(
                 z.object({
-                    skill_name: z.string({ required_error: "Please choose a skill." }),
-                    skill_id: z.string({ required_error: "Please choose a skill." }),
+                    skill_name: z.string({ error: "Please choose a skill." }),
+                    skill_id: z.string({ error: "Please choose a skill." }),
                 })
             )
             .optional(),
         volunteer_subjects: z
             .array(
                 z.object({
-                    subject_name: z.string({ required_error: "Please choose a subject." }),
-                    subject_id: z.string({ required_error: "Please choose a subject." }),
+                    subject_name: z.string({ error: "Please choose a subject." }),
+                    subject_id: z.string({ error: "Please choose a subject." }),
                 })
             )
             .optional(),
@@ -82,15 +82,15 @@ export const volunteerFormSchema = z
         // docs/learner-volunteer-onboarding-migration-plan.md for the full old->new field mapping.
         volunteer_parent_contact_number: contactNumberValidation.optional().or(z.null()),
         volunteer_favorite_activities: z
-            .string({ required_error: "Favorite Free-Time Activities is required" })
+            .string({ error: "Favorite Free-Time Activities is required" })
             .min(1, { message: "Favorite Free-Time Activities is required" }),
         preferred_learner_age_group: z
-            .string({ required_error: "Preferred Learner Age Group is required" })
+            .string({ error: "Preferred Learner Age Group is required" })
             .min(1, { message: "Preferred Learner Age Group is required" }),
         volunteer_academic_skills_notes: z.string().optional(),
         volunteer_arts_life_skills_notes: z.string().optional(),
         support_preference: z
-            .string({ required_error: "Please select a support preference" })
+            .string({ error: "Please select a support preference" })
             .min(1, { message: "Please select a support preference" }),
         support_preference_details: z.string().optional(),
         volunteer_teaching_traits: z.string().optional(),
@@ -98,17 +98,17 @@ export const volunteerFormSchema = z
         // Contact Details validations
         volunteer_contact_details: z.object({
             email: z
-                .string({ required_error: "Email is required" })
+                .string({ error: "Email is required" })
                 .email("Please enter a valid email address"),
             contact_number: contactNumberValidation,
             zip_code: z
-                .string({ required_error: "ZIP code is required" })
+                .string({ error: "ZIP code is required" })
                 .min(1, { message: "ZIP code is required" }),
             country: z
-                .string({ required_error: "Country is required" })
+                .string({ error: "Country is required" })
                 .min(1, { message: "Country is required" }),
             timezone: z
-                .string({ required_error: "Time zone is required" })
+                .string({ error: "Time zone is required" })
                 .min(1, { message: "Time zone is required" }),
             utc_offset: z.string().optional(),
         }),
@@ -118,13 +118,13 @@ export const volunteerFormSchema = z
             criminal_background_check_details: z
                 .object({
                     convicted_of_a_felony: z.boolean({
-                        required_error: "Please specify if you were convicted of a felony.",
+                        error: "Please specify if you were convicted of a felony.",
                     }),
                     involved_in_criminal_activity: z.boolean({
-                        required_error: "Please specify if you were involved in criminal activity.",
+                        error: "Please specify if you were involved in criminal activity.",
                     }),
                     convicted_of_a_crime: z.boolean({
-                        required_error: "Please specify if you were convicted of a crime.",
+                        error: "Please specify if you were convicted of a crime.",
                     }),
                     description: z.string().or(z.null()).optional(),
                 })
@@ -154,7 +154,7 @@ export const volunteerFormSchema = z
             sex_offender_check_details: z
                 .object({
                     checked_for_sex_offender: z.boolean({
-                        required_error: "Please specify if you are on any sex offender registry.",
+                        error: "Please specify if you are on any sex offender registry.",
                     }),
                     description: z.string().or(z.null()).optional(),
                 })
@@ -175,13 +175,13 @@ export const volunteerFormSchema = z
             disciplinary_check_details: z
                 .object({
                     terminated_from_volunteer_position: z.boolean({
-                        required_error: "Please specify if you were terminated from a position.",
+                        error: "Please specify if you were terminated from a position.",
                     }),
                     involved_in_disputes: z.boolean({
-                        required_error: "Please specify if you were involved in disputes.",
+                        error: "Please specify if you were involved in disputes.",
                     }),
                     dismissed_from_institution: z.boolean({
-                        required_error: "Please specify if you were dismissed from an institution.",
+                        error: "Please specify if you were dismissed from an institution.",
                     }),
                     description: z.string().or(z.null()).optional(),
                 })
@@ -211,7 +211,7 @@ export const volunteerFormSchema = z
             health_and_safety_check_details: z
                 .object({
                     having_health_issues: z.boolean({
-                        required_error: "Please specify if you have health issues.",
+                        error: "Please specify if you have health issues.",
                     }),
                     description: z.string().or(z.null()).optional(),
                 })
@@ -231,13 +231,13 @@ export const volunteerFormSchema = z
             other_consents_details: z
                 .object({
                     consent_to_background_checks: z.boolean({
-                        required_error: "Please confirm your consent to background checks",
+                        error: "Please confirm your consent to background checks",
                     }),
                     agree_to_follow_organization_policies: z.boolean({
-                        required_error: "Please confirm that you agree to follow policies",
+                        error: "Please confirm that you agree to follow policies",
                     }),
                     agree_to_understand_termination_of_volunteer_agreement: z.boolean({
-                        required_error: "Please confirm that you understand the agreement",
+                        error: "Please confirm that you understand the agreement",
                     }),
                     description: z.string().or(z.null()).optional(),
                 })
@@ -265,7 +265,7 @@ export const volunteerFormSchema = z
             volunteer_experience_details: z
                 .object({
                     invloved_in_complaints: z.boolean({
-                        required_error: "Please specify if you were involved in complaints.",
+                        error: "Please specify if you were involved in complaints.",
                     }),
                     description: z.string().or(z.null()).optional(),
                 })
@@ -288,10 +288,10 @@ export const volunteerFormSchema = z
         // Consent and Permissions
         consent_and_permissions: z.object({
             photo_or_video_consent: z.boolean({
-                required_error: "Photo/Video Consent is required",
+                error: "Photo/Video Consent is required",
             }),
             heard_about_us: z
-                .string({ required_error: "Please tell us how you heard about us" })
+                .string({ error: "Please tell us how you heard about us" })
                 .refine((v) => HEARD_ABOUT_US_OPTIONS.includes(v), {
                     message: "Please tell us how you heard about us",
                 }),
@@ -301,10 +301,10 @@ export const volunteerFormSchema = z
         // Profile Picture
         profile_picture: z
             .object({
-                image_url: z.string({ required_error: "Profile picture is required" }).min(1, {
+                image_url: z.string({ error: "Profile picture is required" }).min(1, {
                     message: "Profile picture is required",
                 }),
-                image_id: z.string({ required_error: "Profile picture is required" }).min(1, {
+                image_id: z.string({ error: "Profile picture is required" }).min(1, {
                     message: "Profile picture is required",
                 }),
             })
@@ -313,10 +313,10 @@ export const volunteerFormSchema = z
         // Profile Video
         profile_video: z
             .object({
-                video_url: z.string({ required_error: "Profile video is required" }).min(1, {
+                video_url: z.string({ error: "Profile video is required" }).min(1, {
                     message: "Profile video is required",
                 }),
-                video_id: z.string({ required_error: "Profile video is required" }).min(1, {
+                video_id: z.string({ error: "Profile video is required" }).min(1, {
                     message: "Profile video is required",
                 }),
             })
@@ -324,18 +324,20 @@ export const volunteerFormSchema = z
             .optional(),
 
         terms_and_conditions_accepted: z.boolean({
-            required_error: "Acceptance of terms and conditions is required",
+            error: "Acceptance of terms and conditions is required",
         }),
         privacy_policy_accepted: z.boolean({
-            required_error: "Acceptance of privacy policy is required",
+            error: "Acceptance of privacy policy is required",
         }),
         cookie_consent_accepted: z.boolean({
-            required_error: "Acceptance of cookie consent is required",
+            error: "Acceptance of cookie consent is required",
         }),
         // Only asked while recording / transcription is switched on (checked in FormSection validateForm).
         recording_consent_accepted: z.boolean().optional(),
-    })
-    .superRefine((data, ctx) => {
+    });
+
+// Cross-field rules, kept separate so the Edit Profile schema can reuse them (zod 4 can't .extend a refined schema).
+const volunteerRefinement = (data: z.infer<typeof volunteerBaseObject>, ctx: z.core.$RefinementCtx) => {
         if (
             data?.consent_and_permissions?.heard_about_us === HEARD_ABOUT_US_OTHER &&
             !data?.consent_and_permissions?.heard_about_us_other?.trim()
@@ -390,8 +392,9 @@ export const volunteerFormSchema = z
                 path: ["support_preference_details"],
             });
         }
-        return true;
-    });
+};
+
+export const volunteerFormSchema = volunteerBaseObject.superRefine(volunteerRefinement);
 
 export function validateVolunteerParentDetails(data: any) {
     const errors: { [key: string]: string } = {};
@@ -432,54 +435,54 @@ type learnerParentSchemaType = {
 };
 
 const learnerParentSchema = z.object({
-    parent_first_name: z.string({ required_error: "Guardian's first name is required" }).or(z.null()),
-    parent_last_name: z.string({ required_error: "Guardian's last name is required" }).or(z.null()),
-    parent_email: z.string({ required_error: "Guardian's email is required" }).or(z.null()),
+    parent_first_name: z.string({ error: "Guardian's first name is required" }).or(z.null()),
+    parent_last_name: z.string({ error: "Guardian's last name is required" }).or(z.null()),
+    parent_email: z.string({ error: "Guardian's email is required" }).or(z.null()),
     parent_contact_number: z.any().optional().or(z.null()),
-    parent_address: z.string({ required_error: "Guardian's address is required" }).or(z.null()),
+    parent_address: z.string({ error: "Guardian's address is required" }).or(z.null()),
     relationship_to_learner: z
         .string({
-            required_error: "Relationship to the Learner is required",
+            error: "Relationship to the Learner is required",
         })
         .or(z.null()),
 });
 
-export const learnerFormSchema = z
+const learnerBaseObject = z
     .object({
         // Learner personal info - Required section
         learner_personal_info: z.object({
             learner_first_name: z
-                .string({ required_error: "Learner's First Name is required" })
+                .string({ error: "Learner's First Name is required" })
                 .min(1, { message: "Learner's First Name is required" }),
             learner_last_name: z
-                .string({ required_error: "Learner's Last Name is required" })
+                .string({ error: "Learner's Last Name is required" })
                 .min(1, { message: "Learner's Last Name is required" }),
             learner_date_of_birth: z
                 .string({
-                    required_error: "Learner's Date of Birth is required",
+                    error: "Learner's Date of Birth is required",
                 })
                 .refine(
                     (dob) => dayjs().diff(dayjs(dob, "DD-MM-YYYY"), "years") >= LEARNER_MIN_AGE,
                     { message: `Learner must be at least ${LEARNER_MIN_AGE} years old.` }
                 ),
-            learner_gender: z.string({ required_error: "Learner's Gender is required" }),
+            learner_gender: z.string({ error: "Learner's Gender is required" }),
             learner_preferred_pronoun: z.string({
-                required_error: "Learner's Preferred Pronoun is required",
+                error: "Learner's Preferred Pronoun is required",
             }),
             learner_primary_language: z.string({
-                required_error: "Learner's Primary Language is required",
+                error: "Learner's Primary Language is required",
             }),
             learner_contact_details: z.object({
                 email: z.string().optional().or(z.null()),
                 contact_number: contactNumberValidation,
                 zip_code: z
-                    .string({ required_error: "ZIP code is required" })
+                    .string({ error: "ZIP code is required" })
                     .min(1, { message: "ZIP code is required" }),
                 country: z
-                    .string({ required_error: "Country is required" })
+                    .string({ error: "Country is required" })
                     .min(1, { message: "Country is required" }),
                 timezone: z
-                    .string({ required_error: "Time zone is required" })
+                    .string({ error: "Time zone is required" })
                     .min(1, { message: "Time zone is required" }),
                 utc_offset: z.string().optional(),
             }),
@@ -491,17 +494,17 @@ export const learnerFormSchema = z
         // Learner special needs - Required
         learner_special_needs: z.object({
             type_of_developmental_disability: z.string({
-                required_error: "Type of Developmental Disability is required",
+                error: "Type of Developmental Disability is required",
             }),
             level_of_support_needed: z.string({
-                required_error: "Level of Support Needed is required",
+                error: "Level of Support Needed is required",
             }),
             assistive_device_used: z.string({
-                required_error: "Assistive Devices Used is required",
+                error: "Assistive Devices Used is required",
             }),
-            communication_style: z.string({ required_error: "Communication Style is required" }),
+            communication_style: z.string({ error: "Communication Style is required" }),
             description: z
-                .string({ required_error: "Disability Details is required" })
+                .string({ error: "Disability Details is required" })
                 .min(1, { message: "Disability Details is required" }),
             areas_of_support_needed: z.array(z.string()).optional(),
             behavioral_concerns: z.string().optional(),
@@ -511,17 +514,17 @@ export const learnerFormSchema = z
         // Education - Required
         education: z.object({
             current_school: z
-                .string({ required_error: "Current School is required" })
+                .string({ error: "Current School is required" })
                 .min(1, { message: "Current School is required" }),
             iep_plan_key: z.string().optional(),
             program_iep_504_plan: z.string().optional(),
             grade_or_education_level: z
-                .string({ required_error: "Grade or Education Level is required" })
+                .string({ error: "Grade or Education Level is required" })
                 .min(1, { message: "Grade or Education Level is required" }),
             cultural_religious_considerations: z.string().optional(),
             extracurricular_activities: z.string().optional(),
             favorite_free_time_activities: z
-                .string({ required_error: "Favorite Free-Time Activities is required" })
+                .string({ error: "Favorite Free-Time Activities is required" })
                 .min(1, { message: "Favorite Free-Time Activities is required" }),
             academic_strengths: z.array(z.string()).optional(),
             academic_challenges: z.array(z.string()).optional(),
@@ -551,35 +554,35 @@ export const learnerFormSchema = z
             skills_to_learn: z
                 .array(
                     z.object({
-                        skill_name: z.string({ required_error: "Please choose a skill." }),
-                        skill_id: z.string({ required_error: "Please choose a skill." }),
+                        skill_name: z.string({ error: "Please choose a skill." }),
+                        skill_id: z.string({ error: "Please choose a skill." }),
                     })
                 )
                 .optional(),
             academic_skills_to_learn: z
                 .array(
                     z.object({
-                        skill_name: z.string({ required_error: "Please choose a skill." }),
-                        skill_id: z.string({ required_error: "Please choose a skill." }),
+                        skill_name: z.string({ error: "Please choose a skill." }),
+                        skill_id: z.string({ error: "Please choose a skill." }),
                     })
                 )
                 .optional(),
             arts_life_skills_to_learn: z
                 .array(
                     z.object({
-                        skill_name: z.string({ required_error: "Please choose a skill." }),
-                        skill_id: z.string({ required_error: "Please choose a skill." }),
+                        skill_name: z.string({ error: "Please choose a skill." }),
+                        skill_id: z.string({ error: "Please choose a skill." }),
                     }),
-                    { required_error: "Please add at least one arts & life skill" }
+                    { error: "Please add at least one arts & life skill" }
                 )
                 .nonempty("Please add at least one arts & life skill"),
             academic_goals_description: z.string().optional(),
             arts_life_goals_description: z
-                .string({ required_error: "Arts, Life Skills & Goals Description is required" })
+                .string({ error: "Arts, Life Skills & Goals Description is required" })
                 .min(1, { message: "Arts, Life Skills & Goals Description is required" }),
             other_comments_or_notes: z.string().optional(),
             preferred_volunteer_qualities: z
-                .string({ required_error: "Goals & Preferred Volunteer Qualities are required" })
+                .string({ error: "Goals & Preferred Volunteer Qualities are required" })
                 .min(1, { message: "Goals & Preferred Volunteer Qualities are required" }),
         }),
 
@@ -596,13 +599,13 @@ export const learnerFormSchema = z
         // Consent and permissions - Required
         consent_and_permissions: z.object({
             photo_or_video_consent: z.boolean({
-                required_error: "Photo/Video Consent is required",
+                error: "Photo/Video Consent is required",
             }),
             showcase_consent: z.boolean().optional(),
             showcase_disability: z.boolean().optional(),
             showcase_statement: z.string().max(140, "Please keep this under 140 characters").optional(),
             heard_about_us: z
-                .string({ required_error: "Please tell us how you heard about us" })
+                .string({ error: "Please tell us how you heard about us" })
                 .refine((v) => HEARD_ABOUT_US_OPTIONS.includes(v), {
                     message: "Please tell us how you heard about us",
                 }),
@@ -610,29 +613,31 @@ export const learnerFormSchema = z
         }),
         profile_picture: z
             .object({
-                image_url: z.string({ required_error: "Profile picture is required" }).min(1, {
+                image_url: z.string({ error: "Profile picture is required" }).min(1, {
                     message: "Profile picture is required",
                 }),
-                image_id: z.string({ required_error: "Profile picture is required" }).min(1, {
+                image_id: z.string({ error: "Profile picture is required" }).min(1, {
                     message: "Profile picture is required",
                 }),
             })
             .required(),
         privacy_policy_accepted: z.boolean({
-            required_error: "Acceptance of privacy policy is required",
+            error: "Acceptance of privacy policy is required",
         }),
         terms_and_conditions_accepted: z.boolean({
-            required_error: "Acceptance of terms and conditions is required",
+            error: "Acceptance of terms and conditions is required",
         }),
         cookie_consent_accepted: z.boolean({
-            required_error: "Acceptance of cookie consent is required",
+            error: "Acceptance of cookie consent is required",
         }),
         // Set from the Privacy tick while recording / transcription is switched on (FormTabs). It must be declared
         // here: the final submit sends zod's parsed output, which drops undeclared keys, and the server rejects the
         // last step without it.
         recording_consent_accepted: z.boolean().optional(),
-    })
-    .superRefine((data, ctx) => {
+    });
+
+// Cross-field rules, kept separate so the Edit Profile schema can reuse them.
+const learnerRefinement = (data: z.infer<typeof learnerBaseObject>, ctx: z.core.$RefinementCtx) => {
         if (
             data?.consent_and_permissions?.heard_about_us === HEARD_ABOUT_US_OTHER &&
             !data?.consent_and_permissions?.heard_about_us_other?.trim()
@@ -657,8 +662,9 @@ export const learnerFormSchema = z
                 path: ["terms_and_conditions_accepted"],
             });
         }
-        return true;
-    });
+};
+
+export const learnerFormSchema = learnerBaseObject.superRefine(learnerRefinement);
 
 const emailSchema = z.string().email("Enter a valid email address").optional();
 
@@ -729,9 +735,7 @@ const EDIT_IGNORED_ROOTS = new Set([
     "cookie_consent_accepted",
 ]);
 
-function makeEditSchema(base: any, requirePicture: boolean) {
-    const inner = base._def.schema; // the ZodObject under the onboarding superRefine
-    const refinement = base._def.effect?.refinement as ((data: any, ctx: any) => void) | undefined;
+function makeEditSchema(inner: any, refinement: ((data: any, ctx: any) => void) | undefined, requirePicture: boolean) {
     const optionalPicture = z
         .object({ image_url: z.string().optional(), image_id: z.string().optional() })
         .passthrough()
@@ -758,6 +762,6 @@ function makeEditSchema(base: any, requirePicture: boolean) {
 }
 
 export const getVolunteerEditSchema = (requirePicture: boolean) =>
-    makeEditSchema(volunteerFormSchema, requirePicture) as unknown as typeof volunteerFormSchema;
+    makeEditSchema(volunteerBaseObject, volunteerRefinement, requirePicture) as unknown as typeof volunteerFormSchema;
 export const getLearnerEditSchema = (requirePicture: boolean) =>
-    makeEditSchema(learnerFormSchema, requirePicture) as unknown as typeof learnerFormSchema;
+    makeEditSchema(learnerBaseObject, learnerRefinement, requirePicture) as unknown as typeof learnerFormSchema;

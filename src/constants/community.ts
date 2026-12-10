@@ -28,7 +28,7 @@ export const CommunityFormConstants: FormField[] = [
 // required. The API accepts an empty `images` list and a null `video` (models/v1/post.py).
 export const PostFormSchema = z.object({
     description: z
-        .string({ required_error: "Post Description is required" })
+        .string({ error: "Post Description is required" })
         .min(1, "Post Description is required")
         .max(1000, "Post Description cannot exceed 1,000 characters"),
     images: z.array(z.any()).max(5, "You can add up to 5 pictures").optional(),
