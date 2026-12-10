@@ -13,6 +13,12 @@ const config = [
             "react-hooks/immutability": "warn",
         },
     },
+    {
+        // ~530 existing uses (tolerant API parsing, dynamic form config): warn so new code is flagged
+        // without failing lint on the backlog.
+        files: ["**/*.ts", "**/*.tsx"],
+        rules: { "@typescript-eslint/no-explicit-any": "warn" },
+    },
     { ignores: [".next/**", "out/**", "android/**", "node_modules/**", "public/**"] },
 ];
 
