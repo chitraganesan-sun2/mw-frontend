@@ -100,7 +100,7 @@ export function FeatureCard({
             {index !== undefined && (
                 <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute right-5 top-3 select-none text-5xl font-semibold opacity-[0.07] ${t.accent} ${
+                    className={`pointer-events-none absolute right-5 top-3 select-none text-5xl font-bold opacity-30 ${t.accent} ${
                         featured ? "lg:text-8xl" : ""
                     }`}
                 >
