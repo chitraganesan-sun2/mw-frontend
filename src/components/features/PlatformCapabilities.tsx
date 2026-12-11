@@ -1,45 +1,28 @@
 "use client";
 
-import { FiBell, FiGlobe, FiVideo, FiSmartphone, FiDatabase } from "react-icons/fi";
-import { BsRobot } from "react-icons/bs";
+import { FiBell, FiGlobe, FiVideo, FiSmartphone } from "react-icons/fi";
 import { FeatureCard, Panel, SectionHeader } from "./shared";
 
 const capabilities = [
     {
-        icon: <BsRobot className="h-5 w-5" />,
-        title: "AI-Powered Matching",
-        description: "Our intelligent algorithm analyzes skills, learning needs, availability, languages, and preferences to recommend the perfect volunteer-learner pairs.",
-        highlights: ["Skill-based matching", "Availability alignment", "Learning style compatibility", "Continuous optimization"],
-    },
-    {
         icon: <FiBell className="h-5 w-5" />,
         title: "Smart Notifications",
-        description: "Stay informed with customizable notifications across email, push, and in-app channels. Control what you hear about and when.",
-        highlights: ["Multi-channel alerts", "Customizable preferences", "Real-time updates", "Smart digest options"],
+        description: "Updates by email, push and in the app, with settings so you hear only what you want.",
     },
     {
         icon: <FiGlobe className="h-5 w-5" />,
         title: "Time Zone Support",
-        description: "Schedule across time zones effortlessly. All times automatically adjust to your local time zone, with clear labels to avoid confusion.",
-        highlights: ["Automatic conversion", "Time zone labels", "Global coordination", "Calendar sync"],
+        description: "Every time is shown in your own time zone, with clear labels, so scheduling across countries is simple.",
     },
     {
         icon: <FiVideo className="h-5 w-5" />,
         title: "Built-In Video",
-        description: "Seamless Google Meet integration for all sessions. One-click join with automatic meeting links—no setup required.",
-        highlights: ["Instant meeting links", "One-click join", "Session recordings", "Calendar invites"],
+        description: "Every session comes with a Google Meet link, one click to join and no setup.",
     },
     {
         icon: <FiSmartphone className="h-5 w-5" />,
-        title: "Mobile Experience",
-        description: "Access MelodyWings from anywhere. Our responsive design and mobile apps ensure a seamless experience on any device.",
-        highlights: ["Native mobile apps", "Responsive design", "Touch-optimized", "Offline capability"],
-    },
-    {
-        icon: <FiDatabase className="h-5 w-5" />,
-        title: "Your Data, Your Control",
-        description: "Export your data anytime, manage privacy settings, and maintain full control over your information with GDPR-compliant practices.",
-        highlights: ["Data export", "Privacy controls", "GDPR compliant", "Secure storage"],
+        title: "Works Everywhere",
+        description: "Use MelodyWings on the web or in the Android app, on any screen size.",
     },
 ];
 
@@ -53,7 +36,7 @@ export default function PlatformCapabilities() {
                     title="Built with intelligence and care"
                     description="Helpful technology behind the scenes to make learning accessible and personal for everyone."
                 />
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
                     {capabilities.map((item) => (
                         <FeatureCard
                             key={item.title}
@@ -61,7 +44,6 @@ export default function PlatformCapabilities() {
                             icon={item.icon}
                             title={item.title}
                             description={item.description}
-                            points={item.highlights}
                         />
                     ))}
                 </div>

@@ -1,57 +1,39 @@
 "use client";
 
-import { FiCalendar, FiZap, FiMessageCircle, FiBookOpen, FiHeart, FiSearch, FiSettings } from "react-icons/fi";
+import { FiCalendar, FiZap, FiMessageCircle, FiBookOpen, FiSearch } from "react-icons/fi";
 import { MdOutlineGroups } from "react-icons/md";
 import { FeatureCard, Panel, SectionHeader } from "./shared";
 
 const learnerFeatures = [
     {
         icon: <FiCalendar className="h-5 w-5" />,
-        title: "Smart Scheduling",
-        description: "Book sessions with your favorite volunteers, manage your learning calendar, and never miss a session with automatic reminders.",
-        benefits: ["Visual calendar interface", "Time zone-aware scheduling", "Download calendar invites", "Session history tracking"],
+        title: "Easy Scheduling",
+        description: "Book sessions with volunteers at times that suit you, in your own time zone, with reminders so you never miss one.",
     },
     {
         icon: <FiZap className="h-5 w-5" />,
         title: "Instant Sessions",
-        description: "Need help right now? Browse and join live sessions posted by volunteers or request instant help from specific volunteers.",
-        benefits: ["Join sessions immediately", "Request from specific volunteers", "Real-time availability", "No scheduling needed"],
+        description: "Need help right now? Join a live session a volunteer has posted, or post a request and a volunteer can pick it up.",
     },
     {
         icon: <MdOutlineGroups className="h-5 w-5" />,
         title: "WingTime Groups",
-        description: "Join scheduled group learning sessions on various topics. Learn together with other learners in a supportive environment.",
-        benefits: ["Topic-based learning", "Group interaction", "Expert-led sessions", "Small groups for better support"],
+        description: "Join friendly group sessions on topics you enjoy and learn alongside other learners.",
     },
     {
         icon: <FiSearch className="h-5 w-5" />,
-        title: "Volunteer Discovery",
-        description: "Find the right volunteer by filtering on skills, subjects, languages, availability, and learning needs.",
-        benefits: ["Advanced search filters", "AI-powered recommendations", "Profile ratings & reviews", "Availability preview"],
+        title: "Find the Right Volunteer",
+        description: "Filter by skills, subjects, languages and availability, and tell us what support works best for you.",
     },
     {
         icon: <FiMessageCircle className="h-5 w-5" />,
-        title: "Direct Messaging",
-        description: "Chat directly with your connected volunteers. Ask questions, share progress, and build lasting mentorship relationships.",
-        benefits: ["Real-time chat", "Message history", "Unread notifications", "Privacy controls"],
+        title: "Messaging & Community",
+        description: "Chat with your volunteers and share with other learners in the community feed.",
     },
     {
         icon: <FiBookOpen className="h-5 w-5" />,
         title: "Learning Resources",
-        description: "Access a library of educational materials shared by volunteers. Videos, documents, and interactive content tailored to your needs.",
-        benefits: ["Categorized resources", "Search & filter", "Save favorites", "Like and rate content"],
-    },
-    {
-        icon: <FiHeart className="h-5 w-5" />,
-        title: "Community Hub",
-        description: "Connect with other learners and volunteers. Share experiences, celebrate wins, and support each other's learning journeys.",
-        benefits: ["Create posts", "Comment & engage", "Like & save posts", "Share achievements"],
-    },
-    {
-        icon: <FiSettings className="h-5 w-5" />,
-        title: "Personalized Profile",
-        description: "Your profile helps volunteers understand your learning style, strengths, goals, and the support that works best for you.",
-        benefits: ["Skills to learn", "Strengths & goals", "Support preferences", "Progress tracking"],
+        description: "A library of videos and materials shared by volunteers, easy to search and save.",
     },
 ];
 
@@ -65,7 +47,7 @@ export default function LearnerFeatures() {
                     title="Everything to support your learning journey"
                     description="Designed with accessibility and personalized learning in mind. Find volunteers, schedule sessions, access resources, and grow at your own pace."
                 />
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                     {learnerFeatures.map((feature) => (
                         <FeatureCard
                             key={feature.title}
@@ -73,7 +55,6 @@ export default function LearnerFeatures() {
                             icon={feature.icon}
                             title={feature.title}
                             description={feature.description}
-                            points={feature.benefits}
                         />
                     ))}
                 </div>

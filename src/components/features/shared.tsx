@@ -56,16 +56,16 @@ export function FeatureCard({
     icon: ReactNode;
     title: string;
     description: string;
-    points: string[];
+    points?: string[];
 }) {
     const t = toneClasses[tone];
     return (
         <div className="flex h-full flex-col rounded-2xl bg-background-input p-6 transition-shadow duration-200 hover:shadow-md">
             <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl ${t.tile}`}>{icon}</div>
             <h3 className="mb-2 text-lg font-medium">{title}</h3>
-            <p className="mb-4 text-sm leading-relaxed text-gray-light">{description}</p>
+            <p className={`${points?.length ? "mb-4" : ""} text-sm leading-relaxed text-gray-light`}>{description}</p>
             <ul className="mt-auto space-y-2">
-                {points.map((point) => (
+                {(points ?? []).map((point) => (
                     <li key={point} className="flex items-start gap-2 text-sm text-gray">
                         <svg
                             className={`mt-0.5 h-4 w-4 flex-shrink-0 ${t.accent}`}

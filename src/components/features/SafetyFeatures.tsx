@@ -1,38 +1,28 @@
 "use client";
 
-import { FiShield, FiLock, FiEyeOff, FiAlertTriangle, FiUserCheck, FiCheckCircle } from "react-icons/fi";
+import { FiShield, FiLock, FiAlertTriangle, FiCheckCircle } from "react-icons/fi";
 import { Panel, SectionHeader } from "./shared";
 
 const safetyFeatures = [
     {
         icon: <FiShield className="h-5 w-5" />,
         title: "Volunteer Verification",
-        description: "All volunteers answer safety disclosure questions and are reviewed and approved by our team before they work with learners.",
+        description: "Every volunteer answers safety questions and is reviewed and approved by our team before working with learners.",
     },
     {
         icon: <FiLock className="h-5 w-5" />,
-        title: "Privacy Controls",
-        description: "Control who can message you, block users, and manage your visibility with granular privacy settings.",
-    },
-    {
-        icon: <FiEyeOff className="h-5 w-5" />,
-        title: "Block & Report",
-        description: "Instantly block users and report inappropriate behavior. Our team reviews all reports promptly.",
-    },
-    {
-        icon: <FiUserCheck className="h-5 w-5" />,
-        title: "Chat Permissions",
-        description: "Learners and volunteers can enable or disable messaging. Guardians maintain full control over accounts for learners under 18.",
+        title: "Privacy, Block & Report",
+        description: "Control who can message you, block anyone, and report concerns. Our team reviews every report.",
     },
     {
         icon: <FiAlertTriangle className="h-5 w-5" />,
         title: "Safety Monitoring",
-        description: "Automated safety checks and human moderators work together to maintain a secure learning environment.",
+        description: "Automated checks and human moderators work together to keep learning safe.",
     },
     {
         icon: <FiCheckCircle className="h-5 w-5" />,
         title: "Guardian Oversight",
-        description: "For learners under 18, guardians have full visibility and control over account settings and interactions.",
+        description: "For learners under 18, guardians stay in control of the account and its settings.",
     },
 ];
 
@@ -46,7 +36,7 @@ export default function SafetyFeatures() {
                     title="Your safety is our priority"
                     description="Multiple layers of protection ensure a safe, respectful environment for learners, volunteers, and families."
                 />
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
                     {safetyFeatures.map((feature) => (
                         <div
                             key={feature.title}
