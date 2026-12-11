@@ -39,7 +39,7 @@ const learnerFeatures = [
 
 export default function LearnerFeatures() {
     return (
-        <Panel>
+        <Panel id="learners">
             <div>
                 <SectionHeader
                     tone="learner"
@@ -47,14 +47,16 @@ export default function LearnerFeatures() {
                     title="Everything to support your learning journey"
                     description="Designed with accessibility and personalized learning in mind. Find volunteers, schedule sessions, access resources, and grow at your own pace."
                 />
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-                    {learnerFeatures.map((feature) => (
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+                    {learnerFeatures.map((feature, index) => (
                         <FeatureCard
                             key={feature.title}
                             tone="learner"
                             icon={feature.icon}
                             title={feature.title}
                             description={feature.description}
+                            index={index}
+                            featured={index === 0 || index === 5}
                         />
                     ))}
                 </div>

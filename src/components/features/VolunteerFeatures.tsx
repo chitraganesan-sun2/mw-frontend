@@ -39,7 +39,7 @@ const volunteerFeatures = [
 
 export default function VolunteerFeatures() {
     return (
-        <Panel>
+        <Panel id="volunteers">
             <div>
                 <SectionHeader
                     tone="volunteer"
@@ -47,14 +47,16 @@ export default function VolunteerFeatures() {
                     title="Powerful tools for meaningful impact"
                     description="Manage your availability, connect with learners, track your hours, and make a real difference in learners' lives, all in one place."
                 />
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-                    {volunteerFeatures.map((feature) => (
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+                    {volunteerFeatures.map((feature, index) => (
                         <FeatureCard
                             key={feature.title}
                             tone="volunteer"
                             icon={feature.icon}
                             title={feature.title}
                             description={feature.description}
+                            index={index}
+                            featured={index === 0 || index === 5}
                         />
                     ))}
                 </div>
