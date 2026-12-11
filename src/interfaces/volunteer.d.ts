@@ -104,6 +104,7 @@ type Criminalbackgroundcheckdetails = {
 type Volunteerskill = {
     skill_name: string;
     skill_id: string;
+    category?: string | null;
 };
 
 type Volunteersubject = {

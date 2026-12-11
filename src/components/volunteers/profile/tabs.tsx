@@ -82,9 +82,21 @@ export const ProfileDetails = ({ data }: { data: Volunteer }) => {
         { label: "Gender", value: formatString(data?.volunteer_gender) },
         { label: "Languages Spoken", value: data?.volunteer_languages?.map((language) => language.language_name) },
         { label: "Preferred Learner Age Group", value: data?.preferred_learner_age_group },
-        { label: "Academic Subjects", value: data?.volunteer_subjects?.map((subject) => subject.subject_name) },
+        {
+            // Same split learners see: academic subjects plus any catalog skill marked academic (Math, Chemistry...);
+            // everything else is under Arts & Life Skills.
+            label: "Academic Subjects",
+            value: Array.from(
+                new Set(
+                    [
+                        ...(data?.volunteer_subjects?.map((subject) => subject.subject_name) ?? []),
+                        ...(data?.volunteer_skills?.filter((skill) => skill?.category === "academic").map((skill) => skill.skill_name) ?? []),
+                    ].filter(Boolean)
+                )
+            ),
+        },
         { label: "More About Your Academic Skills", value: data?.volunteer_academic_skills_notes },
-        { label: "Arts & Life Skills", value: data?.volunteer_skills?.map((skill) => skill.skill_name) },
+        { label: "Arts & Life Skills", value: data?.volunteer_skills?.filter((skill) => skill?.category !== "academic").map((skill) => skill.skill_name) },
         { label: "More About Your Arts & Life Skills", value: data?.volunteer_arts_life_skills_notes },
         {
             label: "Support Preference",

@@ -64,8 +64,8 @@ const Settings = () => {
     const [pushEnabled, setPushEnabled] = useState(true);
     // Optional emails (reminders, WingTime updates). On unless turned off; sign-in codes and approval/safety emails always send.
     const [emailEnabled, setEmailEnabled] = useState(true);
-    // WingTime announcements are opt-in: off until the learner (or their guardian) turns them on.
-    const [wingTimeEnabled, setWingTimeEnabled] = useState(false);
+    // WingTime announcements are on by default; the learner (or their guardian) can turn them off.
+    const [wingTimeEnabled, setWingTimeEnabled] = useState(true);
     const { setHeaderOptions } = useComponentStore();
     const pathname = usePathname();
     const learnerId = getCookie("learner_id");
@@ -192,7 +192,7 @@ const Settings = () => {
                     setPushEnabled(res.data.push_notifications_enabled);
                 }
                 setEmailEnabled(res.data?.email_notifications_enabled !== false);
-                setWingTimeEnabled(res.data?.wingtime_notifications_enabled === true);
+                setWingTimeEnabled(res.data?.wingtime_notifications_enabled !== false);
             })
             .catch((err) => {
                 showToast({ type: "error", message: getApiErrorMessage(err, "Couldn't load your settings. Please try again.") });

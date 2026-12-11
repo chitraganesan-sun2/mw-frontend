@@ -352,11 +352,11 @@ const FormTabs = ({
     ];
 
     const handleNavigation = async (index: number, type: "next" | "tab") => {
-        // Tabs ahead of the furthest step actually reached haven't had their required fields
-        // validated yet - clicking straight to them (e.g. the final Submit tab) would silently
-        // skip that validation. Only tabs already visited (<= highestTab) are free to jump
-        // between for review; reaching a new tab still has to go through "Next".
-        if (type === "tab" && index > highestTab) {
+        // Tabs can be opened in any order so people can skim what is asked before filling it in (Dec-26
+        // feedback). Nothing is validated or saved on a tab click; the required fields are still enforced by
+        // "Next" on each step and by the full-form validation when Submit is pressed on the last tab.
+        if (type === "tab") {
+            setActiveTab(index);
             return;
         }
 
@@ -557,10 +557,7 @@ const FormTabs = ({
                             key={section.title || index}
                             type="button"
                             onClick={() => handleNavigation(index, "tab")}
-                            disabled={index > highestTab}
-                            className={`lg:px-4 py-2 w-full text-sm font-medium ${
-                                index > highestTab ? "cursor-not-allowed opacity-50" : ""
-                            }`}
+                            className="lg:px-4 py-2 w-full text-sm font-medium"
                         >
                             <p className="hidden lg:block text-base">
                                 {section.title || `Step ${index + 1}`}
