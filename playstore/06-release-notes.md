@@ -1,3 +1,35 @@
+# Release notes — v1.9.2 (versionCode 27)
+
+## "What's new" text  *(Play limit: 500 chars per language)*
+
+```
+What's new in 1.9.2
+
+• Forms are more reliable: validation was rebuilt on a newer, safer library
+• New Settings option to opt in to text messages (appears once it is switched on)
+• Security and stability updates
+```
+
+---
+
+## Internal changelog — v1.9.2 (versionCode 27)
+
+Built from production `main` at 3d71958b, on top of the released 1.9.1 (versionCode 26). Web changes since 1.9.1, all
+live on the web: zod 3 -> 4 and @hookform/resolvers 3 -> 5 (onboarding, Edit Profile, schedule / filter / resource /
+community forms; custom validation messages verified identical to zod 3 across 222 cases, smoke-tested on web, NOT yet
+on a device); an opt-in text-messages (SMS) row in Settings that stays hidden until the server enables it
+(9e3a9980); dependency security updates (`npm audit fix`, @capacitor/cli moved to devDependencies). The CSP change in
+this period (drop 'unsafe-eval') is web-only: the mobile build uses next.config.mobile.mjs. Backend changes (wingtime
+controller split, ruff cleanup) are live and reach every installed version.
+
+No native or permission changes.
+
+**Device test before promoting:** onboarding (each tab: empty Next -> messages, then valid), Edit Profile -> Next,
+Book for Later -> Send Request empty, Learners/Volunteers filters, Settings (SMS row should be absent while the server
+flag is off).
+
+---
+
 # Release notes — v1.9.1 (versionCode 26)
 
 ## "What's new" text  *(Play limit: 500 chars per language)*
