@@ -176,7 +176,17 @@ npm run dev       # http://localhost:3000
 
 Set `NEXT_PUBLIC_API_URL` (defaults to `http://localhost:8002`) to point at a running [melody-wings-backend](../melody-wings-backend), plus `NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID` for Google sign-in. Other build-time `NEXT_PUBLIC_*` variables: `GOOGLE_IOS_CLIENT_ID`, `GOOGLE_IOS_URL_SCHEME`, `GOOGLE_ANALYTICS_ID`, `POSTHOG_API_KEY` / `POSTHOG_HOST`, `SITE_URL` (public web origin for donation return URLs, default `https://melodywings.org`), `PAGINATION` (member-list page size, default 9), `SUPPORT_EMAIL`, `CURRENT_VERSION`, `ENABLE_WINGTIME` (must match the backend flag), `ENABLE_DEV_LOGIN` (local only). `NEXT_PUBLIC_API_URL` also feeds the CSP `connect-src`; if it is unset the CSP omits the API origin.
 
-Checks: `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npx next build`.
+Checks: `npm run typecheck`, `npm run lint`, `npm run test:unit`, `npx next build`. On Windows `npm run test:unit` can print nothing (cmd does not expand the glob); run `node --experimental-strip-types --test tests/unit/*.test.ts` directly.
+
+**Against a local backend without Google sign-in:** bring up the backend's Docker dev stack (`melody-wings-backend/DEV.md`), set `NEXT_PUBLIC_API_URL=http://localhost:8080`, run `npm run dev` and open `/dev-login` to sign in as any seeded learner or volunteer (one per onboarding state). The page only works against a backend started with `ENVIRONMENT=dev`.
+
+### Conventions worth knowing
+
+- **Viewer time zone:** use `getViewerTimeZone()` from `src/utils/viewerTimeZone.ts`, never `dayjs.tz.guess()` or a raw `Intl...timeZone`. Some browsers report `Etc/Unknown`, which makes dayjs throw `RangeError: Invalid time zone`; the helper falls back to UTC.
+- **antd 6 modals:** use `mask={{ closable: false }}`, not the deprecated `maskClosable`.
+- **Cookies read during render** cause hydration mismatches; read them in an effect or behind a mounted flag.
+- **Dependencies:** `package.json` pins `cookie` through `overrides` (the copy `nookies` pulls in had an advisory). Run `npm audit --omit=dev` after dependency changes; it should report 0.
+- **Releases:** the build-and-sign runbook and store packet are in `playstore/` (`PLAYSTORE-RELEASE-CHECKLIST.md` is the original first-release list and its version numbers are historical). Bump `versionCode`/`versionName` in `android/app/build.gradle`, run `npm run build:mobile` and `npx cap sync android`, then build the signed AAB in Android Studio.
 
 ### Mobile (Android) build
 

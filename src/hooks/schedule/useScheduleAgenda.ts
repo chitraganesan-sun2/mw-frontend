@@ -12,6 +12,7 @@ import { agendaTabOf, type AgendaEntry, type AgendaTab } from "@/utils/scheduleA
 import { getDisplayStatus, isAwaitingMyResponse } from "@/components/schedule/Dashboard/ScheduleSessionCard";
 import { getSessionKind, type ScheduleRole } from "@/components/schedule/Dashboard/scheduleCategories";
 import { useScheduleSessions, type ScheduleSession } from "./useScheduleSessions";
+import { getViewerTimeZone } from "@/utils/viewerTimeZone";
 
 /** An instant session that has no session behind it yet: a learner's request nobody accepted, or a
  * volunteer's posting nobody claimed. Accepted/claimed ones are regular sessions in the sessions API. */
@@ -202,7 +203,7 @@ export function useScheduleAgenda(
     const openItems = openInstant.data;
 
     const entries = useMemo(() => {
-        const iana = profileTimeZoneIana(tzLabel) ?? dayjs.tz.guess();
+        const iana = profileTimeZoneIana(tzLabel) ?? getViewerTimeZone();
         const out: ScheduleAgendaEntry[] = [
             ...(upcomingItems || []).map((s) => sessionEntry(s, role, tzLabel, now, false)),
             ...(pastItems || []).map((s) => sessionEntry(s, role, tzLabel, now, true)),
