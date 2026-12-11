@@ -47,7 +47,7 @@ export default function PolicyUpdateGate() {
 
     const link = "text-black underline font-medium";
     return (
-        <Modal open closable={false} maskClosable={false} keyboard={false} footer={false} centered>
+        <Modal open closable={false} mask={{ closable: false }} keyboard={false} footer={false} centered>
             <div className="flex flex-col gap-4 p-1">
                 <h2 className="text-xl font-medium">We&apos;ve updated our Terms and Privacy Policy</h2>
                 <p className="text-sm text-gray-600">

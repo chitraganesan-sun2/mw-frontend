@@ -57,7 +57,7 @@ export default function RecordingConsentGate() {
         });
 
     return (
-        <Modal open closable={false} maskClosable={false} keyboard={false} footer={false} centered>
+        <Modal open closable={false} mask={{ closable: false }} keyboard={false} footer={false} centered>
             <div className="flex flex-col gap-4 p-1">
                 <h2 className="text-xl font-medium">How MelodyWings sessions are recorded</h2>
                 <p className="text-sm text-gray-600">
