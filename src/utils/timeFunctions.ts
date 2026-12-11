@@ -4,6 +4,7 @@ import timezone from "dayjs/plugin/timezone";
 import relativeTime from "dayjs/plugin/relativeTime";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import { toUtcTime } from "@/utils/utcTime";
+import { getViewerTimeZone } from "@/utils/viewerTimeZone";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -22,7 +23,7 @@ type UserTimeZoneProps = {
     format?: string;
 };
 
-const localTimeZone = Intl?.DateTimeFormat()?.resolvedOptions()?.timeZone || dayjs.tz.guess();
+const localTimeZone = getViewerTimeZone();
 
 export const timesAgo = (date: string) => {
     if (!date) return "";

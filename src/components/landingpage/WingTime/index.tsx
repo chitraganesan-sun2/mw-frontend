@@ -13,6 +13,7 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import { formatSessionDate, zoneAbbreviation } from "@/utils/sessionDisplay";
+import { getViewerTimeZone } from "@/utils/viewerTimeZone";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -37,7 +38,7 @@ interface PublicWingTime {
 /** "Today, 6:00 PM EDT" in the VISITOR's timezone. Today/Tomorrow used to be decided by
  * comparing the host's local date with the UTC date, with no timezone shown. */
 function describeWhen(wingtime: PublicWingTime): string {
-    const viewerTz = dayjs.tz.guess();
+    const viewerTz = getViewerTimeZone();
     const now = dayjs();
     const instant =
         wingtime.utc_start_date && wingtime.utc_start_time

@@ -13,6 +13,7 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezone from "dayjs/plugin/timezone";
 import { formatSessionDate, formatSessionTime, zoneAbbreviation } from "@/utils/sessionDisplay";
+import { getViewerTimeZone } from "@/utils/viewerTimeZone";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -36,7 +37,7 @@ interface PublicSession {
 /** "Today, 6:00 PM EDT" in the VISITOR's timezone. Today/Tomorrow used to be decided by
  * comparing the host's local date with the UTC date, with no timezone shown. */
 function describeWhen(session: PublicSession): string {
-    const viewerTz = dayjs.tz.guess();
+    const viewerTz = getViewerTimeZone();
     const now = dayjs();
     const instant =
         session.utc_start_date && session.utc_start_time

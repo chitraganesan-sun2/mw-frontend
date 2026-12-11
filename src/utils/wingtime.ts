@@ -9,6 +9,7 @@ import {
     profileTimeZoneIana,
     zoneAbbreviation,
 } from "@/utils/sessionDisplay";
+import { getViewerTimeZone } from "@/utils/viewerTimeZone";
 
 dayjs.extend(utc);
 dayjs.extend(timezone);
@@ -70,7 +71,7 @@ export const WINGTIME_STATUS_PILL: Record<WingTimeStatus, string> = {
 /** "October 29, 2026 · 3:00 PM – 3:30 PM EDT · 30 min" - in the VIEWER's profile time zone (the
  * API sends UTC; the host typed the time in their own zone, which may differ). */
 export function wingtimeWhen(w: Pick<WingTime, "start_utc" | "end_utc">, tzLabel?: string | null): string {
-    const iana = profileTimeZoneIana(tzLabel) ?? dayjs.tz.guess();
+    const iana = profileTimeZoneIana(tzLabel) ?? getViewerTimeZone();
     const start = dayjs.utc(w.start_utc).tz(iana);
     const end = dayjs.utc(w.end_utc).tz(iana);
     const text = formatSessionWhen({
